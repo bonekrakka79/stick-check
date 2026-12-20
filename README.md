@@ -18,9 +18,14 @@ The verifier checks selected bytes against the supplied manifest and verifies th
 
 **Developer check:** `node --test tests/*.test.cjs`. The app requires no Node installation on the reader's machine. Mac Safari verified the built-in practice and the sample file selection. The optional receipt download may require a browser permission. You can review results on screen without changing that permission.
 
-## In development: app-to-Terminal handoffs
+## Roadmap: Stick It transfers, Stick Check verifies
 
-We’re working on seamless Stick Check handoffs from any app to Terminal. The goal is to move files and skills into a Terminal workflow without losing track of what’s being handed off or where it’s going. This is not available yet; today, Stick Check reviews the handoff plan but does not transfer files or run commands.
+The goal: **move any file, anywhere, anytime**, across apps and into Terminal. That’s the ambition, not a promise that every app, file type, or destination is supported today.
+
+- **Stick It** is the planned handoff button: move files and skills between apps, or hand them off to Terminal.
+- **Stick Check** verifies the handoff plan: check what’s moving, where it’s going, and whether it meets the destination’s requirements. The goal is to flag issues such as file size, format, or permissions and help you fix them before trying again.
+
+Today, Stick Check reviews the plan. It does not move files, change permissions, or run commands. App-to-Terminal transfers are in development.
 
 ## About the creator
 
