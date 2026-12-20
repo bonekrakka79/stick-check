@@ -91,3 +91,28 @@ test('unknown selected evidence is announced first and clears after deselection'
   assert.match(ids.status.textContent,/^Built-in practice: PASS\./);
   assert.match(ids['practice-summary'].textContent,/^No files selected\./);
 });
+
+
+test('changing or clearing a selection retires the previous verdict and receipt',async()=>{
+  for (const replacement of [mk('different'), []]) {
+    const {ids,receipt}=runPage();
+    ids.files.files=mk();
+    await ids.run.handlers.click();
+    assert.match(ids.status.textContent,/^Selected files: READY FOR PRACTICE/);
+    assert.equal(ids.save.hidden,false);
+    ids.files.files=replacement;
+    ids.files.handlers.change?.();
+    assert.equal(ids.save.hidden,true,'old receipt still available after selection changed');
+    assert.doesNotMatch(ids.status.textContent,/READY FOR PRACTICE/);
+    assert.equal(ids.details.children.length,0);
+    assert.equal(ids.tests.children.length,0);
+    assert.equal(ids['practice-summary'].textContent,'');
+    ids.save.handlers.click();
+    await assert.rejects(receipt());
+    await ids.run.handlers.click();
+    ids.save.handlers.click();
+    const next=await receipt();
+    if (replacement.length) assert.equal(next.selected.status,'BLOCKED');
+    else assert.equal(next.selected,null);
+  }
+});

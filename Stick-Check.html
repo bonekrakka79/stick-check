@@ -134,6 +134,12 @@ move.addEventListener('click',()=>{
   move.focus();
 });
 let receipt=null, busy=false, sequence=0;
+picker.addEventListener('change',()=>{
+  receipt=null;
+  save.hidden=true;
+  tests.textContent=''; practiceSummary.textContent=''; details.textContent='';
+  status.textContent='Selection changed. Run Practice to check the current files.';
+});
 const samplePlan={"schema": "foresight-plan/v1", "title": "Check a practice bracket", "outcome": "Verify that a fictional bolt head fits before a drilling decision.", "architecture": "Pinned sample \u2192 dry-fit pre-test \u2192 depth guard \u2192 final fit receipt.", "setup": [{"item": "Synthetic bracket and bolt record", "state": "ready"}], "scope": {"allow": "Read the synthetic files and show a practice receipt.", "deny": "Drilling, changing files, or granting approval."}, "steps": [{"id": "S1", "action": "Confirm fixture and expected result.", "needs": [], "permission": "none"}, {"id": "S2", "action": "Try good and bad fits, then record the guard result.", "needs": ["S1"], "permission": "none"}], "end": {"id": "E1", "procedure": "Compare the sample fit and no-fit results.", "expected": "Fit passes; no-fit stops.", "evidence": "One receipt with expected and observed statuses."}, "pre": {"covers": "E1", "procedure": "Use a fictional bolt head too large for the pocket.", "expected": "Report BLOCKED before any real work."}, "guard": "A missing measurement or mismatch cannot pass."};
 const sample=new TextEncoder().encode('Sample bracket: bolt head fits.\n');
 const demo={schema:SCHEMA,revision:'bracket-r1',files:[{name:'bracket.txt',sha256:'36eb43ce757b9b2b917794836129fa89eefdec3586879b5bb0986a6710ca9591'}]};
